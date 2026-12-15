@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔮 測測看！2026 你的大學生存守護神獸是誰？</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts (Noto Sans TC & JetBrains Mono) -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            transition: background-color 0.3s ease;
+        }
+        .font-mono-code {
+            font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+        }
+
+        /* 可愛階段的背景漸層動畫 */
+        .cute-bg {
+            background: linear-gradient(135deg, #fdfbfb 0%, #f3e7e9 35%, #e3eeff 100%);
+        }
+
+        /* 駭客警告階段的背景與掃描線效果 */
+        .hacker-bg {
+            background-color: #09090b;
+            background-image: 
+                radial-gradient(rgba(239, 68, 68, 0.15) 1px, transparent 0),
+                linear-gradient(to bottom, rgba(239, 68, 68, 0.05) 50%, rgba(0, 0, 0, 0.4) 50%);
+            background-size: 24px 24px, 100% 4px;
+        }
+
+        /* 畫面切換時的震動與故障特效 */
+        @keyframes glitch-shake {
+            0% { transform: translate(0, 0) skew(0deg); filter: invert(0); }
+            20% { transform: translate(-8px, 4px) skew(-5deg); filter: invert(1); }
+            40% { transform: translate(8px, -4px) skew(5deg); filter: hue-rotate(90deg); }
+            60% { transform: translate(-6px, -2px) skew(-3deg); filter: invert(1); }
+            80% { transform: translate(6px, 2px) skew(3deg); }
+            100% { transform: translate(0, 0) skew(0deg); filter: invert(0); }
+        }
+        .glitch-active {
+            animation: glitch-shake 0.45s cubic-bezier(.25, .46, .45, .94) both;
+        }
+
+        /* 選項被選取時的樣式 */
+        .option-card input:checked + div {
+            border-color: #8b5cf6;
+            background-color: #f5f3ff;
+            box-shadow: 0 4px 14px rgba(139, 92, 246, 0.2);
+            transform: translateY(-2px);
+        }
+        .option-card input:checked + div .check-circle {
+            background-color: #8b5cf6;
+            border-color: #8b5cf6;
+        }
+        .option-card input:checked + div .check-circle::after {
+            content: '✓';
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* 警告燈閃爍 */
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(239, 68, 68, 0.8); box-shadow: 0 0 20px rgba(239, 68, 68, 0.3); }
+            50% { border-color: rgba(239, 68, 68, 0.2); box-shadow: 0 0 5px rgba(239, 68, 68, 0.1); }
+        }
+        .alert-box-glow {
+            animation: pulse-border 2s infinite;
+        }
+    </style>
+</head>
+<body id="main-body" class="cute-bg min-h-screen flex flex-col justify-between text-slate-800 antialiased selection:bg-purple-200">
+
+    <!-- ========================================== -->
+    <!-- 階段一：可愛 IG 風心理測驗 (偽裝誘餌)      -->
+    <!-- ========================================== -->
+    <main id="phase-quiz" class="w-full max-w-md mx-auto px-4 py-8 transition-all duration-300">
+        <!-- 頂部標籤與標題卡片 -->
+        <div class="text-center mb-6">
+            <span class="inline-block bg-gradient-to-r from-pink-500 to-violet-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm mb-3 tracking-wider">
+                ✨ 2026 大學生超準心測 • 已有 12,849 人測過
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight leading-snug">
+                測測看！2026 你的<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-pink-500">
+                    大學生存守護神獸
+                </span>是誰？🔮
+            </h1>
+            <p class="text-slate-500 text-sm mt-2">
+                憑直覺回答 5 個生活小問題，召喚專屬於你的期末歐趴靈獸！
+            </p>
+        </div>
+
+        <!-- 測驗表單 -->
+        <form id="quiz-form" class="space-y-5">
+            
+            <!-- 第 1 題：作息與壓力測試 -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-5 shadow-sm border border-purple-100">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="bg-purple-100 text-purple-700 font-bold text-xs px-2.5 py-1 rounded-xl">Q1</span>
+                    <h2 class="font-bold text-slate-800 text-base">期末考週前夕，凌晨兩點的你最常出現在哪裡？</h2>
+                </div>
+                <div class="space-y-2.5">
+                    <label class="option-card block cursor-pointer">
+                        <input type="radio" name="q1" value="宿舍書桌前抱佛腳" class="hidden" required>
+                        <div class="flex items-center justify-between p-3.5 rounded-2xl border-2 border-slate-100 bg-white transition-all hover:border-purple-200">
+                            <span class="text-sm font-medium">📚 宿舍書桌前狂灌咖啡抱佛腳</span>
+                            <span class="check-circle w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center"></span>
+                        </div>
+                    </label>
+                    <label class="option-card block cursor-pointer">
+                        <input type="radio" name="q1" value="24小時超商買宵夜" class="hidden">
+                        <div class="flex items-center justify-between p-3.5 rounded-2xl border-2 border-slate-100 bg-white transition-all hover:border-purple-200">
+                            <span class="text-sm font-medium">🏪 校門口超商微波宵夜順便放空</span>
+                            <span class="check-circle w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center"></span>
+                        </div>
+                    </label>
+                    <label class="option-card block cursor-pointer">
+                        <input type="radio" name="q1" value="床上滑手機直接躺平" class="hidden">
+                        <div class="flex items-center justify-between p-3.5 rounded-2xl border-2 border-slate-100 bg-white transition-all hover:border-purple-200">
+                            <span class="text-sm font-medium">📱 躺在床上滑手機，一切隨緣</span>
+                            <span class="check-circle w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center"></span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 第 2 題：套出毛小孩/常用關鍵字 -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-5 shadow-sm border border-purple-100">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="bg-pink-100 text-pink-700 font-bold text-xs px-2.5 py-1 rounded-xl">Q2</span>
+                    <h2 class="font-bold text-slate-800 text-base">如果能帶一隻靈獸進宿舍陪你，你會幫牠取什麼名字？</h2>
+                </div>
+                <p class="text-xs text-slate-400 mb-3">可以填你家毛小孩的名字，或隨便取一個可愛暱稱～</p>
+                <input type="text" id="q2-pet" maxlength="20" placeholder="例如：球球、麻糬、小白..." 
+                    class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-purple-500 focus:outline-none text-sm bg-slate-50/50 transition-colors">
+            </div>
+
+            <!-- 第 3 題：套出出生季節/月份範圍 -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-5 shadow-sm border border-purple-100">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="bg-indigo-100 text-indigo-700 font-bold text-xs px-2.5 py-1 rounded-xl">Q3</span>
+                    <h2 class="font-bold text-slate-800 text-base">你的誕生季節屬於哪一種能量屬性？</h2>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <label class="option-card block cursor-pointer">
+                        <input type="radio" name="q3" value="春季 (1~3月)" class="hidden" required>
+                        <div class="flex items-center justify-between p-3 rounded-2xl border-2 border-slate-100 bg-white transition-all hover:border-purple-200">
+                            <span class="text-sm font-medium">🌸 春季 (1-3月)</span>
+                            <span class="check-circle w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center"></span>
+                        </div>
+                    </label>
+                    <label class="option-card block cursor-pointer">
+                        <input type="radio" name="q3" value="夏季 (4~6月)" class="hidden">
+                        <div class="flex items-center justify-between p-3 rounded-2xl border-2 border-slate-100 bg-white transition-all hover:border-purple-200">
+                            <span class="text-sm font-medium">☀️ 夏季 (4-6月)</span>
+                            <span class="check-circle w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center"></span>
+                        </div>
+                    </label>
+                    <label class="option-card block cursor-pointer">
+                        <input type="radio" name="q3" value="秋季 (7~9月)" class="hidden">
+                        <div class="flex items-center justify-between p-3 rounded-2xl border-2 border-slate-100 bg-white transition-all hover:border-purple-200">
+                            <span class="text-sm font-medium">🍁 秋季 (7-9月)</span>
+                            <span class="check-circle w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center"></span>
+                        </div>
+                    </label>
+                    <label class="option-card block cursor-pointer">
+                        <input type="radio" name="q3" value="冬季 (10~12月)" class="hidden">
+                        <div class="flex items-center justify-between p-3 rounded-2xl border-2 border-slate-100 bg-white transition-all hover:border-purple-200">
+                            <span class="text-sm font-medium">❄️ 冬季 (10-12月)</span>
+                            <span class="check-circle w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center"></span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 第 4 題：測試貪小便宜與資安警覺心 -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-5 shadow-sm border border-purple-100">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="bg-amber-100 text-amber-700 font-bold text-xs px-2.5 py-1 rounded-xl">Q4</span>
+                    <h2 class="font-bold text-slate-800 text-base">如果在校園路上看到一張寫著『免費領取限量手搖飲』的 QR Code 傳單，你會？</h2>
+                </div>
+                <div class="space-y-2.5">
+                    <label class="option-card block cursor-pointer">
+                        <input type="radio" name="q4" value="high_risk" class="hidden" required>
+                        <div class="flex items-center justify-between p-3.5 rounded-2xl border-2 border-slate-100 bg-white transition-all hover:border-purple-200">
+                            <span class="text-sm font-medium">🧋 不喝白不喝！馬上掃碼填資料領取</span>
+                            <span class="check-circle w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center"></span>
+                        </div>
+                    </label>
+                    <label class="option-card block cursor-pointer">
+                        <input type="radio" name="q4" value="med_risk" class="hidden">
+                        <div class="flex items-center justify-between p-3.5 rounded-2xl border-2 border-slate-100 bg-white transition-all hover:border-purple-200">
+                            <span class="text-sm font-medium">👀 先觀望一下，看旁邊有沒有同學領</span>
+                            <span class="check-circle w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center"></span>
+                        </div>
+                    </label>
+                    <label class="option-card block cursor-pointer">
+                        <input type="radio" name="q4" value="low_risk" class="hidden">
+                        <div class="flex items-center justify-between p-3.5 rounded-2xl border-2 border-slate-100 bg-white transition-all hover:border-purple-200">
+                            <span class="text-sm font-medium">🛡️ 覺得來路不明很可疑，直接無視走過</span>
+                            <span class="check-circle w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center"></span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 第 5 題：套出常用 4 碼數字（PIN碼/生日/紀念日） -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-5 shadow-sm border border-purple-100">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="bg-emerald-100 text-emerald-700 font-bold text-xs px-2.5 py-1 rounded-xl">Q5</span>
+                    <h2 class="font-bold text-slate-800 text-base">最後一步！輸入一組你的幸運數字或紀念日（4碼），解鎖專屬神獸！</h2>
+                </div>
+                <p class="text-xs text-slate-400 mb-3">例如：0520、1010 或你的幸運密碼數字</p>
+                <input type="tel" id="q5-digits" maxlength="4" pattern="[0-9]*" placeholder="輸入 4 位數字..." 
+                    class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-purple-500 focus:outline-none text-center tracking-widest font-bold text-lg bg-slate-50/50 transition-colors">
+            </div>
+
+            <!-- 錯誤提示框 (替代 alert) -->
+            <div id="validation-msg" class="hidden bg-rose-100 border border-rose-300 text-rose-700 text-sm px-4 py-3 rounded-2xl text-center font-medium">
+                ⚠️ 請先完成上面的選擇題，才能召喚守護神獸喔！
+            </div>
+
+            <!-- 送出按鈕 -->
+            <button type="submit" 
+                class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-violet-600 via-purple-600 to-pink-500 text-white font-black text-lg shadow-lg shadow-purple-300/50 hover:shadow-xl active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <span>🔮 立即揭曉我的守護神獸！</span>
+            </button>
+        </form>
+    </main>
+
+
+    <!-- ========================================== -->
+    <!-- 階段二：資安警告反轉畫面 (教育揭露)        -->
+    <!-- ========================================== -->
+    <main id="phase-alert" class="hidden w-full max-w-lg mx-auto px-4 py-6 text-slate-100">
+        
+        <!-- 頂部紅色警報橫幅 -->
+        <div class="bg-red-950/80 border-2 border-red-500 rounded-2xl p-5 mb-5 alert-box-glow">
+            <div class="flex items-center gap-2 text-red-400 font-mono-code text-xs font-bold uppercase tracking-widest mb-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
+                SECURITY BREACH SIMULATION // 社交工程演示
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black text-white leading-tight mb-2">
+                ⚠️ 資安演練警報：<br>
+                <span class="text-red-400">你剛剛中了釣魚心理測驗陷阱！</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-red-200/90 leading-relaxed bg-black/40 p-3 rounded-xl border border-red-500/30">
+                💡 <strong>別擔心！</strong>這是我們通識課《AI 作品展演》的互動演示，<strong>本網頁沒有任何後端資料庫，不會儲存或傳送你的任何資料</strong>。但如果這是真正的駭客網站，你在短短 30 秒內已經暴露了以下情報：
+            </p>
+        </div>
+
+        <!-- 攔截情報儀表板 -->
+        <div class="space-y-4 font-mono-code">
+            
+            <!-- 區塊 1：裝置與瀏覽器指紋 -->
+            <div class="bg-zinc-900/90 border border-zinc-700 rounded-2xl p-4">
+                <h2 class="text-amber-400 text-xs font-bold uppercase tracking-wider mb-3 flex items-center justify-between">
+                    <span>[01] 網頁自動讀取的裝置指紋</span>
+                    <span class="bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded text-[10px]">無需授權即可取得</span>
+                </h2>
+                <div class="grid grid-cols-1 gap-2.5 text-xs sm:text-sm">
+                    <div class="flex justify-between items-center border-b border-zinc-800 pb-2">
+                        <span class="text-zinc-400">作業系統與裝置：</span>
+                        <span id="info-os" class="text-emerald-400 font-bold text-right">偵測中...</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-zinc-800 pb-2">
+                        <span class="text-zinc-400">使用的瀏覽器：</span>
+                        <span id="info-browser" class="text-emerald-400 font-bold text-right">偵測中...</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-zinc-800 pb-2">
+                        <span class="text-zinc-400">螢幕解析度：</span>
+                        <span id="info-screen" class="text-zinc-200 text-right">偵測中...</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-zinc-400">所在時區與語系：</span>
+                        <span id="info-locale" class="text-zinc-200 text-right">偵測中...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 區塊 2：社交工程套出的密碼線索 -->
+            <div class="bg-zinc-900/90 border border-red-500/50 rounded-2xl p-4">
+                <h2 class="text-red-400 text-xs font-bold uppercase tracking-wider mb-3 flex items-center justify-between">
+                    <span>[02] 測驗題目套出的「密碼線索」</span>
+                    <span class="bg-red-500/20 text-red-300 px-2 py-0.5 rounded text-[10px]">高危險個資</span>
+                </h2>
+                <div class="space-y-2.5 text-xs sm:text-sm">
+                    <div class="flex justify-between items-center border-b border-zinc-800 pb-2">
+                        <span class="text-zinc-400">潛在寵物/暱稱關鍵字：</span>
+                        <span id="leak-pet" class="text-rose-400 font-bold">未填寫</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-zinc-800 pb-2">
+                        <span class="text-zinc-400">誕生季節範圍鎖定：</span>
+                        <span id="leak-season" class="text-rose-400 font-bold">未選擇</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-zinc-800 pb-2">
+                        <span class="text-zinc-400">常用 4 碼數字/紀念日：</span>
+                        <span id="leak-digits" class="text-rose-400 font-bold">未填寫</span>
+                    </div>
+                    <!-- 駭客字典攻擊模擬 -->
+                    <div class="bg-black/60 p-3 rounded-xl border border-zinc-800 mt-2">
+                        <p class="text-[11px] text-zinc-400 mb-1">🤖 駭客 AI 自動生成的撞庫密碼字典預覽：</p>
+                        <p id="hacker-dict" class="text-amber-300 text-xs break-all font-bold">
+                            生成中...
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 區塊 3：受騙風險評估 -->
+            <div class="bg-zinc-900/90 border border-zinc-700 rounded-2xl p-4">
+                <h2 class="text-sky-400 text-xs font-bold uppercase tracking-wider mb-2">
+                    [03] 你的防詐免疫力分析
+                </h2>
+                <div id="risk-badge" class="inline-block px-3 py-1 rounded-lg text-xs font-bold mb-2">
+                    評估中
+                </div>
+                <p id="risk-desc" class="text-xs sm:text-sm text-zinc-300 leading-relaxed font-sans">
+                    分析中...
+                </p>
+            </div>
+
+            <!-- 區塊 4：防詐三步驟宣導 -->
+            <div class="bg-gradient-to-br from-zinc-900 to-zinc-800 border border-zinc-700 rounded-2xl p-4 font-sans">
+                <h3 class="text-white font-bold text-sm mb-2.5 flex items-center gap-1.5">
+                    🛡️ AI 時代防釣魚三不原則
+                </h3>
+                <ul class="text-xs text-zinc-300 space-y-2 list-disc list-inside">
+                    <li><strong class="text-amber-300">不隨便輸入真實個資</strong>：心理測驗若問到寵物名、生日、紀念日，請一律填寫假資料。</li>
+                    <li><strong class="text-amber-300">不掃來路不明 QR Code</strong>：路上「免費領飲料、填問卷抽獎」常是釣魚網站或惡意授權陷阱。</li>
+                    <li><strong class="text-amber-300">不在測驗網頁登入帳號</strong>：凡是要求「登入 IG / LINE 才能看測驗結果」的網站，99% 是盜帳號陷阱！</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- 重置按鈕 -->
+        <div class="mt-6">
+            <button id="reset-btn" type="button"
+                class="w-full py-3.5 px-5 rounded-2xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <span>🔄 返回心理測驗首頁（給下一位同學體驗）</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- 頁尾課堂浮水印 -->
+    <footer class="text-center py-4 px-4 text-[11px] opacity-60">
+        國立屏東科技大學 • 通識教育課程《AI 作品展演》互動演示專用
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- JavaScript 邏輯控制與瀏覽器指紋解析         -->
+    <!-- ========================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const quizForm = document.getElementById('quiz-form');
+            const phaseQuiz = document.getElementById('phase-quiz');
+            const phaseAlert = document.getElementById('phase-alert');
+            const mainBody = document.getElementById('main-body');
+            const validationMsg = document.getElementById('validation-msg');
+            const resetBtn = document.getElementById('reset-btn');
+
+            // 解析作業系統與裝置型號
+            function detectOSAndDevice() {
+                const ua = navigator.userAgent;
+                if (/iPhone/.test(ua)) return 'Apple iPhone (iOS)';
+                if (/iPad/.test(ua)) return 'Apple iPad (iPadOS)';
+                if (/Android/.test(ua)) {
+                    const match = ua.match(/Android\s([0-9\.]+)/);
+                    return match ? `Android 手機 (系統版本 ${match[1]})` : 'Android 行動裝置';
+                }
+                if (/Windows NT 10.0/.test(ua)) return 'Windows 10 / 11 電腦';
+                if (/Mac OS X/.test(ua)) return 'Apple Mac 電腦';
+                return '未知裝置 (' + navigator.platform + ')';
+            }
+
+            // 解析瀏覽器（特別標出 LINE / IG 內建瀏覽器，大學生最常用）
+            function detectBrowser() {
+                const ua = navigator.userAgent;
+                if (/Line\//i.test(ua)) return 'LINE 內建瀏覽器';
+                if (/Instagram/i.test(ua)) return 'Instagram 內建瀏覽器';
+                if (/FBAN|FBAV/i.test(ua)) return 'Facebook 內建瀏覽器';
+                if (/Edg\//i.test(ua)) return 'Microsoft Edge';
+                if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) return 'Google Chrome';
+                if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) return 'Apple Safari';
+                return '標準行動瀏覽器';
+            }
+
+            // 表單送出處理：觸發戲劇化轉場
+            quizForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // 取得單選題答案
+                const q1 = document.querySelector('input[name="q1"]:checked');
+                const q3 = document.querySelector('input[name="q3"]:checked');
+                const q4 = document.querySelector('input[name="q4"]:checked');
+
+                if (!q1 || !q3 || !q4) {
+                    validationMsg.classList.remove('hidden');
+                    return;
+                }
+                validationMsg.classList.add('hidden');
+
+                // 取得填空題答案（純前端讀取，不傳送至任何伺服器）
+                const petInput = document.getElementById('q2-pet').value.trim();
+                const digitsInput = document.getElementById('q5-digits').value.trim();
+
+                // 1. 填入裝置指紋情報
+                document.getElementById('info-os').textContent = detectOSAndDevice();
+                document.getElementById('info-browser').textContent = detectBrowser();
+                document.getElementById('info-screen').textContent = `${window.screen.width} × ${window.screen.height} px`;
+                const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Taipei';
+                document.getElementById('info-locale').textContent = `${tz} (${navigator.language})`;
+
+                // 2. 填入社交工程套出的個資線索
+                document.getElementById('leak-pet').textContent = petInput ? `「${petInput}」` : '未填寫（警覺性不錯！）';
+                document.getElementById('leak-season').textContent = q3.value;
+                document.getElementById('leak-digits').textContent = digitsInput ? `「${digitsInput}」` : '未填寫（防禦力高！）';
+
+                // 3. 模擬駭客密碼字典組合
+                const baseWord = petInput || 'user';
+                const baseNum = digitsInput || '1234';
+                const dictExamples = [
+                    `${baseWord}${baseNum}`,
+                    `${baseNum}${baseWord}`,
+                    `npust${baseNum}`,
+                    `${baseWord}@2026`
+                ];
+                document.getElementById('hacker-dict').textContent = dictExamples.join(' 、 ');
+
+                // 4. 根據 Q4 評估防詐風險等級
+                const riskBadge = document.getElementById('risk-badge');
+                const riskDesc = document.getElementById('risk-desc');
+
+                if (q4.value === 'high_risk') {
+                    riskBadge.textContent = '🚨 高危險群：容易受「免費優惠」誘惑';
+                    riskBadge.className = 'inline-block px-3 py-1 rounded-lg text-xs font-bold mb-2 bg-red-500/20 text-red-400 border border-red-500/40';
+                    riskDesc.textContent = '你在第 4 題選擇了「馬上掃碼領免費飲料」！詐騙集團最喜歡利用免費贈品或限時優惠製造急迫感，一旦掃碼並輸入 IG/LINE 帳密，帳號幾秒內就會被盜走並用來向親友借錢。';
+                } else if (q4.value === 'med_risk') {
+                    riskBadge.textContent = '⚠️ 中度風險：容易受「從眾效應」影響';
+                    riskBadge.className = 'inline-block px-3 py-1 rounded-lg text-xs font-bold mb-2 bg-amber-500/20 text-amber-300 border border-amber-500/40';
+                    riskDesc.textContent = '你在第 4 題選擇了「先觀望看有沒有人領」。但別忘了，現在 AI 可以輕易製造大量的「假網軍留言」與「假領獎截圖」，讓你誤以為很多人都成功領到了，進而放下戒心！';
+                } else {
+                    riskBadge.textContent = '🛡️ 高度警覺：具備優秀的防詐意識！';
+                    riskBadge.className = 'inline-block px-3 py-1 rounded-lg text-xs font-bold mb-2 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                    riskDesc.textContent = '你在第 4 題果斷無視了可疑傳單，防禦力很棒！不過面對包裝成「可愛心理測驗」的網頁時，還是要小心別在題目裡填寫真實的寵物名或常用密碼數字喔！';
+                }
+
+                // 5. 觸發震動與畫面反轉特效
+                mainBody.classList.add('glitch-active');
+                if (navigator.vibrate) {
+                    navigator.vibrate([100, 50, 150]); // 手機支援震動的話會震動兩下
+                }
+
+                setTimeout(() => {
+                    mainBody.classList.remove('glitch-active');
+                    mainBody.classList.remove('cute-bg', 'text-slate-800');
+                    mainBody.classList.add('hacker-bg', 'text-slate-100');
+                    
+                    phaseQuiz.classList.add('hidden');
+                    phaseAlert.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 400);
+            });
+
+            // 重置按鈕：回到心理測驗首頁
+            resetBtn.addEventListener('click', () => {
+                quizForm.reset();
+                mainBody.classList.remove('hacker-bg', 'text-slate-100');
+                mainBody.classList.add('cute-bg', 'text-slate-800');
+                
+                phaseAlert.classList.add('hidden');
+                phaseQuiz.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
